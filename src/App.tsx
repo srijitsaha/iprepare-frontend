@@ -24,6 +24,7 @@ import { VerifyOTPForRegister } from './pages/verifyOTP/VerifyOTPForRegister'
 import { ForgotPassword } from './pages/verifyOTP/ForgotPassword'
 import { TermsOfService } from './pages/formals/TermsOfServices'
 import { PrivacyPolicy } from './pages/formals/PrivacyPolicy'
+import { ContactUs } from './pages/formals/ContactUs'
 
 export function App() {
   const router = createBrowserRouter([
@@ -49,6 +50,7 @@ export function App() {
 
         { path: "/terms-of-service", element: <TermsOfService /> }, 
         { path: "/privacy-policy", element: <PrivacyPolicy /> }, 
+        { path: "/contact-us", element: <ContactUs /> },
       ]
     },
     {
