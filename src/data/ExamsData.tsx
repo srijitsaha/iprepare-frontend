@@ -5,7 +5,8 @@ export const examsData: any = {
     "WBCHSE Class 12": ["Physics", "Chemistry", "Maths", "Biology"],
     "JEE Mains": ["Physics", "Chemistry", "Maths"],
     "JEE Advanced": ["Physics", "Chemistry", "Maths"],
-    "NEET": ["Physics", "Chemistry", "Biology"]
+    "NEET": ["Physics", "Chemistry", "Biology"],
+    "UPSC Prelims: General Studies Paper I": ["Current Events of National and International Importance", "Economic and Social Development", "Environment, Ecology and Climate Change", "General Science", "Indian and World Geography"]
 }
 
 
@@ -254,6 +255,81 @@ export const examsTopic: any = {
             "Sets, Relations and Functions",
             "Trigonometry",
             "Vectors"
+        ]
+    },
+    "UPSC Prelims: General Studies Paper I": {
+        "Current Events of National and International Importance": [
+            "Ancient Indian History",
+            "Indian National Movement",
+            "Medieval Indian History",
+            "Modern Indian History",
+            "National and international current affairs"
+        ],
+        "Economic and Social Development": [
+            "Agriculture and Food Security",
+            "Banking System",
+            "Basic concepts of Indian Economy",
+            "Demographic trends",
+            "Education and Health",
+            "Financial Inclusion",
+            "Fiscal Policy",
+            "Government expenditure",
+            "Human Development",
+            "Inclusive Growth",
+            "Inflation and Deflation",
+            "Infrastructure",
+            "National Income and GDP",
+            "Population and Census",
+            "Poverty and unemployment",
+            "RBI and Monetary Policy",
+            "Social Sector Initiatives",
+            "Sustainable Development",
+            "Taxation",
+            "Union Budget"
+        ],
+        "Environment, Ecology and Climate Change": [
+            "Air, water and soil pollution",
+            "Basics of Ecology",
+            "Biodiversity",
+            "Biodiversity hotspots",
+            "Biosphere Reserves",
+            "Carbon Footprint",
+            "Climate Change",
+            "Conservation of biodiversity",
+            "Ecosystem and its components",
+            "Endangered species",
+            "Environmental Impact Assessment (EIA)",
+            "Environmental conventions and protocols",
+            "Environmental pollution",
+            "Food Chain and Food Web",
+            "Global Warming",
+            "Greenhouse Effect",
+            "National Parks and Wildlife Sanctuaries",
+            "Ozone Layer Depletion",
+            "Renewable and Non-renewable Energy"
+        ],
+        "General Science": [
+            "Artificial Intelligence",
+            "Basic Biology",
+            "Basic Chemistry",
+            "Basic Physics",
+            "Genetics and biotechnology",
+            "Human body and diseases",
+            "Information Technology",
+            "Microorganisms",
+            "Nanotechnology",
+            "Nuclear technology",
+            "Nutrition and vitamins",
+            "Recent scientific developments",
+            "Robotics",
+            "Satellites and space missions",
+            "Space technology"
+        ],
+        "Indian and World Geography": [
+            "Indian Geography",
+            "Indian Polity and Governance",
+            "Physical Geography",
+            "World Geography"
         ]
     }
 }
