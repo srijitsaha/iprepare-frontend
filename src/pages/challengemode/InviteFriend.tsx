@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react"
 import { Swords, Check } from "lucide-react"
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button } from "@/components/ui/button";
+import { InviteFriendVia } from "@/components/designs/InviteFriendVia";
 
 
 
@@ -142,20 +143,26 @@ export const InviteFriend: React.FC = () => {
         {/* Status row */}
         {challengeInfo && challengeInfo.areYouAdmin && !isChallengeAccepted && 
         
-        <div className="px-6 pb-4 flex items-center justify-between animate-pulse">
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
-            </span>
-            {challengeInfo && challengeInfo.areYouAdmin && !isChallengeAccepted && <>
-              <span className="text-sm font-medium text-zinc-400">
-                Waiting for Opponent...
+        <>
+          <div className="px-6 pb-4 flex items-center justify-between animate-pulse">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
               </span>
-            </>}
+              {challengeInfo && challengeInfo.areYouAdmin && !isChallengeAccepted && <>
+                <span className="text-sm font-medium text-zinc-400">
+                  Waiting for Opponent...
+                </span>
+              </>}
 
+            </div>
           </div>
-        </div>
+
+
+          <h1 className="px-6 font-bold text-lg text-center"> Invite a friend </h1>
+          <InviteFriendVia />
+        </>
         }
 
 
