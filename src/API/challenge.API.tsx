@@ -14,6 +14,28 @@ const challengeModeBaseURL = axios.create({
     baseURL: import.meta.env.VITE_SERVER_URL ? import.meta.env.VITE_SERVER_URL + "/api/v1/challenges" : "/api/v1/challenges"
 })
 
+
+challengeModeBaseURL.interceptors.response.use(
+  function (response: any) {
+    // Any status code that lie within the range of 2xx cause this function to trigger
+    // Do something with response data
+
+    if(response.data.isNotSignedIn) {
+        // console.log("Redirecting to sign-in page")
+        window.location.href = "/sign-in"
+        return response
+    }
+    return response
+  }, 
+  function (error) {
+    // Any status codes that falls outside the range of 2xx cause this function to trigger
+    // Do something with response error
+    return error
+  }
+)
+
+
+
 export const createChallengeAPI = async (data: any) => {
     const response = await challengeModeBaseURL.post("/create-challenge", data, { withCredentials: true })
     return response.data

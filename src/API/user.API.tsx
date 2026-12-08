@@ -4,6 +4,44 @@ const userBaseURL = axios.create({
     baseURL: import.meta.env.VITE_SERVER_URL ? import.meta.env.VITE_SERVER_URL + "/api/v1/user" : "/api/v1/user"
 })
 
+
+const allowedRoutes: string[] = [
+    "/get-user-info", "/sign-in", "/sign-up", 
+    "/send-otp-to-user-for-register", "/resend-otp-to-user-for-register", 
+    "/send-otp-to-user-for-forgot-password", "/resend-otp-to-user-for-forgot-password", 
+    "/verify-otp-to-user-for-forgot-password", "/set-new-password-for-forgot-password"
+]
+
+
+// Adding a middleware that can redirect
+userBaseURL.interceptors.response.use(
+  function (response: any) {
+    // Any status code that lie within the range of 2xx cause this function to trigger
+    // Do something with response data
+    // console.log("Response from interceptor: ", response.data.isNotSignedIn)
+
+    if(response.data.isNotSignedIn) {
+        if(allowedRoutes.includes(response.config.url)) {
+            // console.log("Interceptor allowed")
+            return response
+        } else {
+            console.log("Redirecting to sign-in page")
+            window.location.href = "/sign-in"
+            return response
+        }
+    }
+    return response
+  }, 
+  function (error) {
+    // Any status codes that falls outside the range of 2xx cause this function to trigger
+    // Do something with response error
+    // console.log(error)
+    return error
+  }
+)
+
+
+
 export const registerUserAPI = async (data: any) => {
     const response = await userBaseURL.post("/sign-up", data, { withCredentials: true })
     return response.data

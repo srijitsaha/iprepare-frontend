@@ -5,6 +5,28 @@ const questionBaseURL = axios.create({
     baseURL: import.meta.env.VITE_SERVER_URL ? import.meta.env.VITE_SERVER_URL + "/api/v1/question" : "/api/v1/question"
 })
 
+
+questionBaseURL.interceptors.response.use(
+  function (response) {
+    // Any status code that lie within the range of 2xx cause this function to trigger
+    // Do something with response data
+    console.log("Response from interceptor: ", response)
+    if(response.data.isNotSignedIn) {
+        // console.log("Redirecting to sign-in page")
+        window.location.href = "/sign-in"
+        return response
+    }
+    return response
+  },
+  function (error) {
+    // Any status codes that falls outside the range of 2xx cause this function to trigger
+    // Do something with response error
+    return error
+  }
+);
+
+
+
 export const getQuestionsAPI = async (data: any) => {
     const response = await questionBaseURL.post("/get-questions", data, { withCredentials: true })
     return response.data
