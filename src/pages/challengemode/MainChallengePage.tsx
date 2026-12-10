@@ -12,6 +12,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from "react-router-dom"
 import { getExamIdByChallengeAPI, submitChallengedQuestionAnswerAPI } from "@/API/challenge.API"
 import { io, type Socket } from "socket.io-client"
+import { toast } from "sonner"
 
 export const MainChallengePage = () => {
   const socketClientURL: string = import.meta.env.VITE_WEBSOCKET_SERVER_URL || ""
@@ -84,7 +85,9 @@ export const MainChallengePage = () => {
       setIsAnswerLocked(false)
       setScore(data.score)
     } catch (error: any) {
-      console.log(error)
+      toast.error(error.response.data.message, {
+        position: 'top-right'
+      })
     }
   }
 

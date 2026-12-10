@@ -6,6 +6,7 @@ import { examsData, examsTopic } from '@/data/ExamsData'
 import { programmingLanguagesData, programmingLanguagesTopic, numberOfQuestionsArray } from '@/data/ProgrammingLanguages'
 import React, { useEffect, useState, type SyntheticEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 
 
 
@@ -35,6 +36,9 @@ export const IntroductionToChallengeMode: React.FC = () => {
       }
     } catch (error: any) {
       console.log(error.response)
+      toast.error(error.response.data.message, {
+        position: 'top-right'
+      })
     }
   }
 
@@ -48,6 +52,9 @@ export const IntroductionToChallengeMode: React.FC = () => {
       }
     } catch (error: any) {
       console.log(error.response)
+      toast.error(error.response.data.message, {
+        position: 'top-right'
+      })
     }
   }
 

@@ -5,6 +5,7 @@ import { Swords, Check } from "lucide-react"
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button } from "@/components/ui/button";
 import { InviteFriendVia } from "@/components/designs/InviteFriendVia";
+import { toast } from "sonner";
 
 
 
@@ -30,6 +31,9 @@ export const InviteFriend: React.FC = () => {
       setIsChallengeAccepted(data.isChallengeAccepted)
     } catch (error: any) {
       console.log(error)
+      toast.error(error.response.data.message, {
+        position: 'top-right'
+      })
     }
   }
 

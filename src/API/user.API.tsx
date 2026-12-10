@@ -25,7 +25,7 @@ userBaseURL.interceptors.response.use(
             // console.log("Interceptor allowed")
             return response
         } else {
-            console.log("Redirecting to sign-in page")
+            // console.log("Redirecting to sign-in page")
             window.location.href = "/sign-in"
             return response
         }
