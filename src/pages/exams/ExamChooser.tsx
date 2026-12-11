@@ -12,7 +12,7 @@ export const ExamChooser: React.FC = () => {
   const [exam, setExam] = useState<string>("")
   const [subject, setSubject] = useState<string>("")
   const [topic, setTopic] = useState<string>("")
-  const [numberOfQuestions, setNumberOfQuestions] = useState<string>("50")
+  const [numberOfQuestions, setNumberOfQuestions] = useState<string>("5")
   const exams: string[] = ["WBCHSE Class 11", "WBCHSE Class 12", "JEE Mains", "JEE Advanced", "NEET", "UPSC Prelims: General Studies Paper I"]
   const navigate = useNavigate()
 

@@ -6,14 +6,15 @@ import { Button } from '@/components/ui/button'
 import { startExamAPI } from '@/API/question.API'
 import { toast } from 'sonner'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { programmingLanguagesData, programmingLanguagesTopic, numberOfQuestionsArray } from '@/data/ProgrammingLanguages'
+import { programmingLanguagesData, programmingLanguagesTopic } from '@/data/ProgrammingLanguages'
+import { numberOfQuestionsArray } from '@/data/ExamsData'
 
 export const CodingArena: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const [programmingLanguages, setProgrammingLanguages] = useState<string>("")
   const [subject, setSubject] = useState<string>("")
   const [topic, setTopic] = useState<string>("")
-  const [numberOfQuestions, setNumberOfQuestions] = useState<string>("50")
+  const [numberOfQuestions, setNumberOfQuestions] = useState<string>("5")
   const exams: string[] = ["HTML", "CSS", "JavaScript", "Python", "Kotlin", "Java", "C", "C++"]
   const navigate = useNavigate()
 

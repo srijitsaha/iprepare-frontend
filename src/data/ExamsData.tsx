@@ -334,4 +334,4 @@ export const examsTopic: any = {
     }
 }
 
-export const numberOfQuestionsArray = ["10", "25", "30", "40", "50", "60", "70", "75", "80", "90", "100"]
+export const numberOfQuestionsArray = ["5", "10", "20", "25", "30"]
