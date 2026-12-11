@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ArrowRight, BookOpen, Calculator, Microscope, Quote } from "lucide-react"
 import type React from "react"
-import { NavLink } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { CodingArenaHomePageData } from "@/data/ProgrammingLanguages"
 
 
@@ -111,9 +111,9 @@ export const Home: React.FC = () => {
                                     </CardDescription>
                                 </CardHeader>
                                 <CardFooter className="mt-auto pt-6">
-                                    <a className="text-sm font-semibold text-primary flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                                    <Link className="text-sm font-semibold text-primary flex items-center gap-2 group-hover:gap-3 transition-all" to="/examChooser">
                                         Practice Now <ArrowRight className="w-4 h-4" />
-                                    </a>
+                                    </Link>
                                 </CardFooter>
                             </Card>
 
@@ -129,9 +129,9 @@ export const Home: React.FC = () => {
                                     </CardDescription>
                                 </CardHeader>
                                 <CardFooter className="mt-auto pt-6">
-                                    <a className="text-sm font-semibold text-primary flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                                    <Link className="text-sm font-semibold text-primary flex items-center gap-2 group-hover:gap-3 transition-all" to="/examChooser">
                                         Practice Now <ArrowRight className="w-4 h-4" />
-                                    </a>
+                                    </Link>
                                 </CardFooter>
                             </Card>
 
@@ -147,9 +147,9 @@ export const Home: React.FC = () => {
                                     </CardDescription>
                                 </CardHeader>
                                 <CardFooter className="mt-auto pt-6">
-                                    <a className="text-sm font-semibold text-primary flex items-center gap-2 group-hover:gap-3 transition-all" href="#">
+                                    <Link className="text-sm font-semibold text-primary flex items-center gap-2 group-hover:gap-3 transition-all" to="/examChooser">
                                         Practice Now <ArrowRight className="w-4 h-4" />
-                                    </a>
+                                    </Link>
                                 </CardFooter>
                             </Card>
                         </div>
